@@ -21,7 +21,7 @@ const settings = _.map([
 		filter: normalize,
 		validate: async dir => {
 			let s = await fs.stat(dir).catch(()=>{})
-			return s && s.isDirectory() || 'Not a valid directory path'
+			return s?.isDirectory() || 'Not a valid directory path'
 		},
 	},
 	{
@@ -37,14 +37,14 @@ const settings = _.map([
 	{
 		name: 'curse',
 		message: 'Curse login token',
-		validate: token => token.length > 5 || 'Too short for correct login token',
+		validate: token => token?.length > 5 || 'Too short for correct login token',
 	},
 	{
 		name: 'patrons',
 		message: 'Patron list .csv file',
 		filter: file => (!file.trim() || file == `${config.patrons?.length} Patrons`) ? config.patrons : csv.parse(fs.readFileSync(normalize(file), 'utf8'), {delimiter: ',', columns: true}),
 		transformer: patrons => typeof(patrons) != 'string' && _.has(patrons, 'length') && `${patrons.length} Patrons` || patrons,
-		validate: patrons => !patrons || patrons.length > 0 || 'Not a valid .csv file',
+		validate: patrons => patrons?.length > 0 || 'Not a valid .csv file',
 		optional: true,
 	},
 ], s => Object.assign({type: 'input', filter: v => v.trim(), transformer: v => v}, s))
