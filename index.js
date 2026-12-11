@@ -106,7 +106,7 @@ async function make(params) {
 			zip.append(ignored ? 'if true then return end' : fs.createReadStream(file), fout)
 		} else if (ext == '.xml') {
 			zip.append(ignored ? '<Ui></Ui>' : fs.createReadStream(file), fout)
-		} else if (ext == '.tga' || ext == '.mp3') {
+		} else if (ext == '.tga' || ext == '.blp' || ext == '.mp3') {
 			if (!ignored) zip.append(fs.createReadStream(file), fout)
 		} else if (ext == '.toc') {
 			if (!ignored && folders.includes(path.dirname(file)))
